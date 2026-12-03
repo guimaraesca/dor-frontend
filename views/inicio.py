@@ -1,87 +1,98 @@
-"""Parte 1 — Início: explica o projeto Dør (conteúdo dos slides)."""
+"""Parte 1 — Início: o produto Dør (extensão de navegação assistida por voz)."""
 import streamlit as st
-from shared import card
+from shared import card, tag, PROJETO, REDES_NEURAIS, METRICAS_REAIS
 
-st.markdown("<span class='dor-badge'>Dør</span>", unsafe_allow_html=True)
-st.title("Uma extensão de IA para acessibilidade no site da PUC-Campinas")
-st.caption("PUC-Campinas · Instituto Eldorado — Residência em IA")
+st.markdown("<span class='dor-badge'>Dør · v2</span>", unsafe_allow_html=True)
+st.title("Navegação web assistida por voz e IA")
+st.markdown("#### O Dør **indica e orienta** — quem **decide e clica é a pessoa usuária**.")
+st.caption(f"{PROJETO['instituicoes']}  ·  Entrega: {PROJETO['entrega']}")
 
 st.divider()
 
-# ---- O que estamos fazendo? (slide 2)
-st.header("O que estamos fazendo?")
+# ---- O problema (da pesquisa) e a ideia do produto
+st.header("O que estamos fazendo")
 c1, c2, c3 = st.columns(3)
 with c1:
-    card("<span class='dor-kicker'>Problema</span>Dificuldade de acesso ao portal da "
-         "PUC por pessoas com baixa acuidade visual.")
+    card("<span class='dor-kicker'>Problema</span>Portais institucionais têm centenas de "
+         "links — barreira real para quem tem baixa visão: achar o caminho certo cansa, "
+         "gera cliques errados e desistência.")
 with c2:
-    card("<span class='dor-kicker'>Intervenção</span>Desenvolvimento de uma API "
-         "(protótipo em evolução).")
+    card("<span class='dor-kicker'>Intervenção</span>Uma <b>extensão de navegador</b> que "
+         "reduz a página a uma pergunta: <i>“o que você procura?”</i> — e devolve "
+         "<b>≤ 4 opções</b> ranqueadas por rede neural.")
 with c3:
-    card("<span class='dor-kicker'>Resultado</span>API que auxilia pessoas com baixa "
-         "visão a acessar o portal da PUC e encontrar informações.")
+    card("<span class='dor-kicker'>Resultado</span>Um <b>guia visual</b> acompanha o mouse "
+         "até o link certo e orienta por áudio, preservando a <b>autonomia</b> da pessoa.")
+
+st.caption("Foco primário: **a extensão**. A “apresentação de produto” (configurar por "
+           "modelos/exemplos para vários sites) é secundária. *(alinhado à call de 02/12)*")
 
 st.divider()
 
-# ---- Sistema multiagente (slides 3 e 4)
-st.header("Sistema multiagente integrado com API externa")
-col_a, col_b = st.columns(2)
-with col_a:
-    card("<span class='dor-kicker'>O que são agentes?</span>Sistemas baseados em "
-         "inteligência artificial que observam o ambiente, tomam decisões e executam "
-         "tarefas de forma autônoma para atingir um objetivo específico.")
-with col_b:
-    card("<span class='dor-kicker'>E sistemas multiagentes?</span>Conjuntos de múltiplos "
-         "agentes inteligentes que interagem, colaboram ou competem entre si para resolver "
-         "problemas complexos.")
+# ---- Os três pilares, mapeados aos requisitos
+st.header("Como o Dør responde às necessidades reais")
+p1, p2, p3 = st.columns(3)
+with p1:
+    card("<span class='dor-kicker'>Reduz o ruído</span>De centenas de links para "
+         "<b>≤ 4 opções</b> com a fonte de cada uma.")
+with p2:
+    card("<span class='dor-kicker'>Guia até o alvo</span>O <b>halo</b> segue o mouse e muda "
+         "de cor — escala <b>RdYlBu, segura para daltonismo</b>; e <b>encolhe</b> ao "
+         "aproximar (a cor nunca é a única pista).")
+with p3:
+    card("<span class='dor-kicker'>Orienta por áudio</span>Voz na entrada e na resposta, "
+         "com passo a passo — sem enviar nada a terceiros.")
+
+st.info("Cada pilar nasce de um requisito da pesquisa com o grupo-alvo. "
+        "Veja o mapa completo na aba **Requisitos**.")
 
 st.divider()
 
-# ---- Os dois agentes (slides 5 a 8)
-st.header("Agentes trabalhando juntos")
+# ---- Redes neurais (reais)
+st.header("Onde estão as redes neurais")
+st.caption("Pequenas, treináveis e executadas **localmente, no navegador** — nada é enviado "
+           "a servidores de terceiros.")
+for r in REDES_NEURAIS:
+    card(f"<b>{r['nome']}</b> &nbsp;{tag('real', 'real')}<br>"
+         f"<span class='dor-mock'>{r['tipo']} · <code>{r['local']}</code></span><br>{r['papel']}")
 
-with st.expander("\U0001f9ed  Agente 1 — Coordenador  (`coordinator_agent`)", expanded=True):
-    o1, o2 = st.columns([2, 1])
-    with o1:
-        st.markdown("**Objetivo**")
-        st.markdown("- Interpreta intenções\n- Mantém contexto\n- Coordena agentes\n"
-                    "- Distribui tarefas\n- Integra resultados")
-        st.markdown("**Processamento**")
-        st.markdown("Recebe a solicitação, faz a triagem inicial e decide entre resposta "
-                    "imediata ou acionamento dos agentes especializados.")
-        st.markdown("1. **Validação de entrada** — rejeita consultas vazias.\n"
-                    "2. **Respostas rápidas (fast-path)** — identifica saudações e "
-                    "agradecimentos e responde na hora.")
-    with o2:
-        st.markdown("**Usuário atendido**")
-        st.info("Usuário final — comunidade universitária e candidatos com baixa visão.")
-
-with st.expander("\U0001f4da  Agente 2 — RAG / Factual  (`rag_agent`)"):
-    o1, o2 = st.columns([2, 1])
-    with o1:
-        st.markdown("**Objetivo**")
-        st.markdown("Atuar como a **autoridade factual** da solução, unificando a navegação "
-                    "no portal mapeado em grafo (**Neo4j**) e a consulta vetorial a documentos, "
-                    "editais e manuais oficiais via **RAG estrito** com diagnóstico de evidências.")
-        st.markdown("**Processamento**")
-        st.markdown(
-            "1. **Recuperação de documentos** — até 5 trechos; registra evidências e fontes.\n"
-            "2. **Integração com Neo4j** — ferramentas de navegação; extração direta de etapas.\n"
-            "3. **Geração de respostas** — até 4 chamadas de ferramentas; combina contexto e evidências.\n"
-            "4. **Validação de evidências** — aplica o *Evidence Gate*; bloqueia o que não tem "
-            "comprovação; valida URLs e fontes.\n"
-            "5. **Diagnóstico RAG** — avalia o status da recuperação; evita respostas sem documentos.")
-    with o2:
-        st.markdown("**Usuário atendido**")
-        st.info("Usuário final — comunidade universitária e candidatos com baixa visão.")
+mc = st.columns(len(METRICAS_REAIS))
+for col, (rotulo, valor) in zip(mc, METRICAS_REAIS.items()):
+    col.metric(rotulo, valor)
+st.caption("Métricas reais do repositório (avaliação do produto: o link certo apareceu? foi o 1º?).")
 
 st.divider()
 
-# ---- Próximos passos (slide 9)
-st.header("Para as próximas etapas")
-st.markdown(
-    "- [ ] Iniciar as entrevistas\n"
-    "- [ ] Definir o(s) modelo(s) de LLM\n"
-    "- [x] Iniciar o desenvolvimento do front-end\n"
-    "- [ ] Testar o fluxo integrado na camada de agentes\n"
-    "- [ ] Realizar entrevistas com o grupo-alvo")
+# ---- Arquitetura: front-end real + back-end planejado
+st.header("Arquitetura")
+a1, a2 = st.columns(2)
+with a1:
+    card(f"<span class='dor-kicker'>Front-end — a extensão</span>{tag('real', 'real')}<br>"
+         "Lê a página, classifica a intenção (rede local), ranqueia por significado "
+         "(ONNX fine-tunado via Transformers.js) e <b>destaca ≤ 4 links + guia o mouse</b>. "
+         "Adapta contraste, tamanho e destaque conforme as preferências.")
+with a2:
+    card(f"<span class='dor-kicker'>Back-end — multiagente + RAG</span>{tag('planejado', 'planejado')}<br>"
+         "<code>coordinator_agent</code> + <code>rag_agent</code> (RAG estrito, Neo4j, "
+         "Evidence Gate) — projeto <code>Projeto-dor-acessibilidade</code>, em integração "
+         "com o Guilherme. A extensão funciona de forma independente enquanto isso.")
+
+st.divider()
+
+# ---- Estado atual + próximos passos (honesto)
+st.header("Estado atual e próximas etapas")
+e1, e2 = st.columns(2)
+with e1:
+    st.markdown("**Já funciona** " + tag("real", "real"), unsafe_allow_html=True)
+    st.markdown(
+        "- [x] Extensão com modal acessível + guia visual (halo)\n"
+        "- [x] Classificação local da intenção + ranqueamento semântico on-device\n"
+        "- [x] Fine-tune pt-BR exportado em ONNX int8 (succ@1 56%→68%)\n"
+        "- [x] Pipeline Python de referência (297 testes) + CI")
+with e2:
+    st.markdown("**A fazer** " + tag("planejado", "planejado"), unsafe_allow_html=True)
+    st.markdown(
+        "- [ ] **Entrevistas com o grupo-alvo** usando a pesquisa (ver aba Requisitos)\n"
+        "- [ ] Integrar o back-end multiagente + RAG (com o Guilherme)\n"
+        "- [ ] Métrica de acerto do link (success@1 / @4) como medida do produto\n"
+        "- [ ] Testes de acessibilidade com usuários reais (WCAG 2.2 AA, leitores de tela)")
