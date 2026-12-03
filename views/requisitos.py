@@ -49,14 +49,16 @@ st.header("Mapa: necessidade → como o Dør responde")
 fase = st.radio("Filtrar por fase", ["Todas", "AS-IS", "TO-BE"], horizontal=True)
 linhas = [r for r in REQUISITOS if fase == "Todas" or r["fase"] == fase]
 
-for r in linhas:
+cols = st.columns(2)
+for i, r in enumerate(linhas):
     selo = tag(r["fase"], "mock" if r["fase"] == "AS-IS" else "planejado")
-    st.markdown(
-        f"<div class='dor-card'>{selo} &nbsp;<b>{r['secao']}</b><br>"
-        f"<span class='dor-kicker'>Necessidade</span>{r['necessidade']}<br>"
-        f"<span class='dor-kicker'>No Dør</span>{r['feature']}</div>",
-        unsafe_allow_html=True,
-    )
+    with cols[i % 2]:
+        st.markdown(
+            f"<div class='dor-card'>{selo} &nbsp;<b>{r['secao']}</b><br>"
+            f"<span class='dor-kicker'>Necessidade</span>{r['necessidade']}<br>"
+            f"<span class='dor-kicker'>No Dør</span>{r['feature']}</div>",
+            unsafe_allow_html=True,
+        )
 
 st.info("Experimente essas respostas na aba **Usuário** e ajuste o painel de "
         "**Acessibilidade** (barra lateral) para ver a adaptação acontecendo.")

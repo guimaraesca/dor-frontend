@@ -182,6 +182,23 @@ def apply_global_style() -> None:
           .dor-real {{ color:#1b7f3b; border-color:#1b7f3b; }}
           .dor-plan {{ color:#b26a00; border-color:#b26a00; }}
           .dor-mock {{ color:#555; }}
+
+          /* ---- layout compacto: menos barra de rolagem ---- */
+          .block-container, [data-testid="stMainBlockContainer"] {{
+            padding-top:1.3rem !important; padding-bottom:1.6rem !important;
+          }}
+          [data-testid="stVerticalBlock"] {{ gap:.55rem; }}
+          [data-testid="stHorizontalBlock"] {{ gap:.75rem; }}
+          h1 {{ font-size:1.8rem !important; line-height:1.15; margin:.05rem 0 .2rem !important; }}
+          h2 {{ font-size:1.28rem !important; margin:.6rem 0 .12rem !important; padding:0 !important; }}
+          h3 {{ font-size:1.12rem !important; margin:.55rem 0 .12rem !important; padding:0 !important; }}
+          h4 {{ margin:.15rem 0 .05rem !important; }}
+          hr {{ margin:.4rem 0 !important; }}
+          .dor-card {{ padding:.65rem .85rem !important; margin-bottom:.4rem !important; }}
+          [data-testid="stMetric"] {{ padding:0; }}
+          [data-testid="stExpander"] {{ margin:.1rem 0; }}
+          .stAlert {{ padding:.55rem .9rem; }}
+          [data-testid="stCaptionContainer"] p {{ margin-bottom:0; }}
           {realce}
           {ruido}
           @media (prefers-reduced-motion: reduce) {{ * {{ transition:none !important; animation:none !important; }} }}
